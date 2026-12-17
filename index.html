@@ -1,6 +1,833 @@
-<html>
-  <head>> <title>Hi this is test </title> </head>
-  <body><h1>HI This Is Divy </h1></body
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Divy Kakadiya (DonGamer9107) — Personal Wiki</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #0b0e14;
+    --bg-elevated: #121722;
+    --bg-card: #161c29;
+    --bg-hover: #1d2536;
+    --border: rgba(148, 163, 184, 0.16);
+    --border-strong: rgba(148, 163, 184, 0.28);
+    --text: #e7eaf0;
+    --text-muted: #98a2b3;
+    --text-dim: #667085;
+    --accent: #60a5fa;
+    --accent-soft: rgba(96, 165, 250, 0.14);
+    --teal: #2dd4bf;
+    --teal-soft: rgba(45, 212, 191, 0.12);
+    --amber: #fbbf24;
+    --amber-soft: rgba(251, 191, 36, 0.12);
+    --shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
+  }
 
-                                   </html>
-                                   
+  html[data-theme="light"] {
+    --bg: #f8f7f4;
+    --bg-elevated: #ffffff;
+    --bg-card: #ffffff;
+    --bg-hover: #f1efe9;
+    --border: rgba(28, 25, 23, 0.11);
+    --border-strong: rgba(28, 25, 23, 0.22);
+    --text: #1c1917;
+    --text-muted: #57534e;
+    --text-dim: #78716c;
+    --accent: #1d4ed8;
+    --accent-soft: rgba(29, 78, 216, 0.1);
+    --teal: #0f766e;
+    --teal-soft: rgba(15, 118, 110, 0.1);
+    --amber: #b45309;
+    --amber-soft: rgba(180, 83, 9, 0.1);
+    --shadow: 0 14px 40px rgba(28, 25, 23, 0.08);
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', system-ui, -apple-system, Segoe UI, sans-serif;
+    line-height: 1.65;
+    font-size: 15px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  .app-shell {
+    display: grid;
+    grid-template-columns: 272px minmax(0, 1fr) 256px;
+    min-height: 100vh;
+    max-width: 1520px;
+    margin: 0 auto;
+  }
+
+  /* Left Sidebar */
+  .sidebar {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+    border-right: 1px solid var(--border);
+    background: var(--bg-elevated);
+    padding: 20px 16px 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 4px 6px;
+  }
+  .brand-monogram {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #2563eb, #0d9488);
+    color: #fff;
+    font-weight: 700;
+    font-size: 15px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    letter-spacing: -0.02em;
+  }
+  .brand-title {
+    font-weight: 700;
+    font-size: 15px;
+    line-height: 1.25;
+  }
+  .brand-sub {
+    font-size: 12px;
+    color: var(--text-muted);
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  .search-trigger {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 9px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text-muted);
+    cursor: pointer;
+    font-size: 13px;
+    transition: border-color .15s, background .15s;
+  }
+  .search-trigger:hover {
+    border-color: var(--border-strong);
+    background: var(--bg-hover);
+    color: var(--text);
+  }
+  .kbd {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    padding: 2px 6px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    color: var(--text-dim);
+  }
+
+  .nav-group-label {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-dim);
+    padding: 0 10px 6px;
+  }
+  .nav-list {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .nav-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 10px;
+    border-radius: 8px;
+    color: var(--text-muted);
+    font-size: 13.5px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background .15s, color .15s;
+    border: 1px solid transparent;
+  }
+  .nav-item:hover {
+    background: var(--bg-hover);
+    color: var(--text);
+    text-decoration: none;
+  }
+  .nav-item.active {
+    background: var(--accent-soft);
+    color: var(--accent);
+    border-color: rgba(96, 165, 250, 0.25);
+  }
+
+  .sidebar-footer {
+    margin-top: auto;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .theme-btn {
+    flex: 1;
+    padding: 8px 10px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text);
+    font-size: 12.5px;
+    font-weight: 500;
+    cursor: pointer;
+  }
+  .theme-btn:hover { background: var(--bg-hover); }
+
+  /* Main Content */
+  .main-col {
+    padding: 28px 42px 72px;
+    min-width: 0;
+  }
+
+  .topbar-mobile {
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border);
+    background: var(--bg-elevated);
+    position: sticky;
+    top: 0;
+    z-index: 30;
+  }
+
+  .breadcrumbs {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12.5px;
+    color: var(--text-dim);
+    margin-bottom: 14px;
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .breadcrumbs .pill {
+    background: var(--teal-soft);
+    color: var(--teal);
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 600;
+  }
+
+  /* Home Hero Strip */
+  .hero-banner {
+    background: linear-gradient(135deg, rgba(37, 99, 235, 0.16), rgba(13, 148, 136, 0.14));
+    border: 1px solid var(--border-strong);
+    border-radius: 16px;
+    padding: 22px 24px;
+    margin-bottom: 24px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 18px;
+    align-items: center;
+  }
+  .hero-kicker {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.09em;
+    color: var(--teal);
+    margin-bottom: 6px;
+  }
+  .hero-title {
+    font-family: 'Instrument Serif', Georgia, serif;
+    font-size: clamp(28px, 4vw, 38px);
+    line-height: 1.1;
+    margin: 0 0 8px;
+    font-weight: 400;
+  }
+  .hero-sub {
+    color: var(--text-muted);
+    font-size: 14px;
+    margin: 0;
+  }
+  .hero-stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(110px, 1fr));
+    gap: 10px;
+  }
+  .stat-box {
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 12px;
+  }
+  .stat-val {
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+  .stat-lbl {
+    font-size: 11px;
+    color: var(--text-muted);
+  }
+
+  /* Tag chips */
+  .tag-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 8px 0 18px;
+  }
+  .tag-chip {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11.5px;
+    padding: 2px 9px;
+    border-radius: 999px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+  }
+
+  /* Article Prose */
+  .article h1 {
+    font-family: 'Instrument Serif', Georgia, serif;
+    font-size: clamp(30px, 4vw, 40px);
+    line-height: 1.15;
+    font-weight: 400;
+    margin: 0 0 14px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  .article h2 {
+    font-size: 20px;
+    font-weight: 700;
+    margin: 30px 0 12px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--border);
+    letter-spacing: -0.01em;
+    scroll-margin-top: 24px;
+  }
+  .article h3 {
+    font-size: 16.5px;
+    font-weight: 600;
+    margin: 22px 0 8px;
+    color: var(--text);
+    scroll-margin-top: 24px;
+  }
+  .article p { margin: 0 0 14px; color: var(--text); }
+  .article ul, .article ol { margin: 0 0 16px; padding-left: 22px; }
+  .article li { margin-bottom: 6px; }
+  .article hr { border: 0; border-top: 1px solid var(--border); margin: 26px 0; }
+  .article h1 code {
+    font-size: 0.62em;
+    vertical-align: 0.08em;
+    padding: 3px 8px;
+  }
+  .article.is-home > h1:first-child {
+    display: none;
+  }
+  .article code {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.87em;
+    padding: 2px 6px;
+    border-radius: 6px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    word-break: break-word;
+  }
+  .article pre {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+    overflow-x: auto;
+    margin: 0 0 16px;
+  }
+  .article pre code { border: 0; padding: 0; background: none; }
+  .callout {
+    margin: 14px 0 18px;
+    padding: 12px 16px;
+    border-left: 3px solid var(--teal);
+    background: var(--teal-soft);
+    border-radius: 0 10px 10px 0;
+    font-size: 13.5px;
+    color: var(--text);
+  }
+  .table-wrap {
+    overflow-x: auto;
+    margin: 12px 0 20px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--bg-card);
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+  }
+  th, td {
+    text-align: left;
+    padding: 10px 13px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  th {
+    background: var(--bg-elevated);
+    font-weight: 600;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
+  }
+  tr:last-child td { border-bottom: 0; }
+  tr:hover td { background: rgba(148, 163, 184, 0.04); }
+
+  .ext-link::after {
+    content: " ↗";
+    font-size: 0.82em;
+    opacity: 0.7;
+  }
+
+  /* Right Rail (TOC + Source) */
+  .right-rail {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+    border-left: 1px solid var(--border);
+    padding: 24px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+  .rail-card {
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px;
+  }
+  .rail-title {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-dim);
+    margin: 0 0 10px;
+  }
+  .toc-list {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .toc-link {
+    font-size: 12.5px;
+    color: var(--text-muted);
+    padding: 3px 0;
+    display: block;
+    line-height: 1.35;
+  }
+  .toc-link.l3 { padding-left: 12px; font-size: 12px; color: var(--text-dim); }
+  .toc-link:hover { color: var(--accent); text-decoration: none; }
+
+  .quick-links {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    font-size: 12px;
+  }
+  .quick-links a {
+    display: inline-block;
+    line-height: 1.35;
+    word-break: break-word;
+  }
+
+  /* Page Footer Nav */
+  .pager {
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .pager-btn {
+    padding: 12px 14px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: var(--bg-elevated);
+    cursor: pointer;
+    text-align: left;
+    color: var(--text);
+  }
+  .pager-btn:hover { border-color: var(--border-strong); background: var(--bg-hover); }
+  .pager-btn.next { text-align: right; }
+  .pager-dir { font-size: 11px; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.06em; }
+  .pager-name { font-size: 13.5px; font-weight: 600; color: var(--accent); }
+
+  /* Search Modal */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(5, 8, 15, 0.72);
+    backdrop-filter: blur(4px);
+    display: none;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 72px 16px 24px;
+    z-index: 60;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-box {
+    width: 100%;
+    max-width: 680px;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-strong);
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+  .modal-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--border);
+  }
+  .modal-input {
+    flex: 1;
+    background: transparent;
+    border: 0;
+    outline: none;
+    color: var(--text);
+    font-size: 15px;
+    font-family: inherit;
+  }
+  .modal-results {
+    max-height: 440px;
+    overflow-y: auto;
+    padding: 8px;
+  }
+  .result-item {
+    padding: 10px 12px;
+    border-radius: 10px;
+    cursor: pointer;
+    display: block;
+    color: var(--text);
+  }
+  .result-item:hover { background: var(--bg-hover); text-decoration: none; }
+  .result-title { font-weight: 600; font-size: 14px; color: var(--accent); }
+  .result-snippet { font-size: 12.5px; color: var(--text-muted); margin-top: 3px; }
+  mark { background: var(--amber-soft); color: var(--amber); padding: 0 2px; border-radius: 3px; }
+
+  @media (max-width: 1140px) {
+    .app-shell { grid-template-columns: 250px minmax(0, 1fr); }
+    .right-rail { display: none; }
+  }
+  @media (max-width: 820px) {
+    .app-shell { grid-template-columns: 1fr; }
+    .topbar-mobile { display: flex; }
+    .sidebar {
+      position: fixed;
+      left: -290px;
+      top: 0;
+      width: 272px;
+      z-index: 50;
+      transition: left .2s ease;
+    }
+    .sidebar.open { left: 0; box-shadow: var(--shadow); }
+    .main-col { padding: 20px 18px 54px; }
+    .hero-banner { grid-template-columns: 1fr; }
+    .pager { grid-template-columns: 1fr; }
+  }
+  @media print {
+    .sidebar, .right-rail, .topbar-mobile, .pager { display: none !important; }
+    .app-shell { display: block; }
+    body { background: #fff; color: #000; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar-mobile">
+  <button id="mobileMenuBtn" class="theme-btn" style="flex:0 0 auto;">Menu</button>
+  <strong style="font-size:14px;">Divy Kakadiya Wiki</strong>
+  <button id="mobileSearchBtn" class="theme-btn" style="flex:0 0 auto;">Search</button>
+</div>
+
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-monogram">DK</div>
+      <div>
+        <div class="brand-title">Divy Kakadiya</div>
+        <div class="brand-sub">@DonGamer9107 · Wiki</div>
+      </div>
+    </div>
+
+    <button class="search-trigger" id="openSearchBtn">
+      <span>Search wiki...</span>
+      <span class="kbd">Ctrl K</span>
+    </button>
+
+    <div id="sidebarNav"></div>
+
+    <div class="sidebar-footer">
+      <button class="theme-btn" id="themeToggleBtn">Switch to Light Mode</button>
+    </div>
+  </aside>
+
+  <main class="main-col">
+    <div class="breadcrumbs" id="breadcrumbs"></div>
+    <div id="heroContainer"></div>
+    <div id="tagContainer"></div>
+    <article class="article" id="articleContainer"></article>
+    <div class="pager" id="pagerContainer"></div>
+  </main>
+
+  <aside class="right-rail">
+    <div class="rail-card">
+      <div class="rail-title">On This Page</div>
+      <div class="toc-list" id="tocContainer"></div>
+    </div>
+    <div class="rail-card">
+      <div class="rail-title">Verified Profiles</div>
+      <div class="quick-links">
+        <a class="ext-link" href="https://github.com/DonGamer9107" target="_blank" rel="noopener noreferrer">GitHub · DonGamer9107</a>
+        <a class="ext-link" href="https://www.youtube.com/@DonGamer9107" target="_blank" rel="noopener noreferrer">YouTube · @DonGamer9107</a>
+        <a class="ext-link" href="https://www.youtube.com/@Divy_Kakadiya_official" target="_blank" rel="noopener noreferrer">YouTube · Divy Kakadiya</a>
+        <a class="ext-link" href="https://huggingface.co/DonGamer9107" target="_blank" rel="noopener noreferrer">Hugging Face · DonGamer9107</a>
+        <a class="ext-link" href="https://www.roblox.com/users/5072413110/profile" target="_blank" rel="noopener noreferrer">Roblox · Divykakadiya</a>
+        <a class="ext-link" href="https://macos-prototype-01.vercel.app" target="_blank" rel="noopener noreferrer">macOS Tahoe Prototype</a>
+        <a class="ext-link" href="https://notes-ai-six-theta.vercel.app" target="_blank" rel="noopener noreferrer">Prism AI Academic</a>
+      </div>
+    </div>
+  </aside>
+</div>
+
+<div class="modal-backdrop" id="searchModal">
+  <div class="modal-box">
+    <div class="modal-head">
+      <input class="modal-input" id="searchInput" type="text" placeholder="Search projects, YouTube, GitHub, school, Roblox, hardware..." />
+      <button class="kbd" id="closeSearchBtn" style="cursor:pointer;background:transparent;">ESC</button>
+    </div>
+    <div class="modal-results" id="searchResults"></div>
+  </div>
+</div>
+
+<script>
+const WIKI_PAGES = [{"slug": "home", "file": "README.md", "title": "Divy Kakadiya — Public Overview", "short": "Home Overview", "section": "Core", "tags": [], "toc": [{"id": "quick-infobox", "level": "2", "text": "Quick Infobox"}, {"id": "wiki-sections", "level": "2", "text": "Wiki Sections"}], "html": "<h1 id=\"divy-kakadiya-dongamer9107-public-wiki\">Divy Kakadiya (<code>DonGamer9107<\/code>) — Public Wiki<\/h1>\n<blockquote class=\"callout\"><strong>Updated:<\/strong> December 17, 2026 · <strong>Edition:<\/strong> Public-Safe Profile &amp; Project Wiki<\/blockquote>\n<p>Welcome to the public knowledge base for <strong>Divy Kakadiya<\/strong> (<strong>DonGamer9107<\/strong>), a student developer, Roblox creator, and content producer from <strong>Rajkot, Gujarat, India<\/strong>.<\/p>\n<hr />\n<h2 id=\"quick-infobox\">Quick Infobox<\/h2>\n<div class=\"table-wrap\"><table><thead><tr><th>Attribute<\/th><th>Public Details<\/th><th>Source<\/th><\/tr><\/thead><tbody><tr><td><strong>Name<\/strong><\/td><td>Divy Kakadiya<\/td><td>GitHub, YouTube, Hugging Face<\/td><\/tr><tr><td><strong>Primary Handle<\/strong><\/td><td><code>DonGamer9107<\/code><\/td><td>GitHub, YouTube, Hugging Face<\/td><\/tr><tr><td><strong>Roblox Handle<\/strong><\/td><td><code>Divykakadiya<\/code> (ID <code>5072413110<\/code>)<\/td><td>Roblox Public Profile<\/td><\/tr><tr><td><strong>Location<\/strong><\/td><td>Rajkot, Gujarat, India<\/td><td>GitHub Profile<\/td><\/tr><tr><td><strong>Focus Areas<\/strong><\/td><td>Full-Stack Web Apps, AI Tools, Roblox Luau Games, Automated Video<\/td><td>GitHub &amp; YouTube<\/td><\/tr><tr><td><strong>Public Contact<\/strong><\/td><td><code>dongamer9107official@gmail.com<\/code><\/td><td>Public Dev / Channel Bio<\/td><\/tr><tr><td><strong>Website / Domain<\/strong><\/td><td><code>https://developer-don.infy.uk<\/code><\/td><td>Public Web Domain<\/td><\/tr><\/tbody><\/table><\/div>\n<hr />\n<h2 id=\"wiki-sections\">Wiki Sections<\/h2>\n<ol>\n<li><strong><a href=\"#01-identity-and-profiles\" class=\"wiki-link\" data-page=\"01-identity-and-profiles\">Identity &amp; Public Profiles<\/a><\/strong> — Verified public accounts across GitHub, YouTube (<code>@DonGamer9107<\/code> &amp; <code>@Divy_Kakadiya_official<\/code>), Hugging Face (<code>DivyAi<\/code>), Roblox, live Vercel apps, and domain links.<\/li>\n<li><strong><a href=\"#02-software-and-ai-projects\" class=\"wiki-link\" data-page=\"02-software-and-ai-projects\">Software &amp; AI Projects<\/a><\/strong> — Live web deployments (<code>macOS Tahoe Prototype<\/code>, <code>Prism AI Academic<\/code>), AI tools (<code>YouTube Clipper<\/code>, <code>Gemini Omni<\/code>, <code>Nova AI<\/code>, <code>LifeOS<\/code>), documentation experiments, and all 20 public GitHub repositories.<\/li>\n<li><strong><a href=\"#03-youtube-and-content-studio\" class=\"wiki-link\" data-page=\"03-youtube-and-content-studio\">YouTube Channels &amp; Video Creation<\/a><\/strong> — <code>@DonGamer9107<\/code> (gaming, car edits, anime edits, livestreams) and <code>@Divy_Kakadiya_official<\/code> (automated 3D stick-puppet tech &amp; history Shorts).<\/li>\n<li><strong><a href=\"#04-roblox-and-game-dev\" class=\"wiki-link\" data-page=\"04-roblox-and-game-dev\">Roblox &amp; Interactive Game Dev<\/a><\/strong> — Roblox creator profile, Luau RPG &amp; city-sandbox engineering, web game mirrors, and interactive experiments.<\/li>\n<li><strong><a href=\"#05-timeline\" class=\"wiki-link\" data-page=\"05-timeline\">Public Timeline (2020–2026)<\/a><\/strong> — Chronological log of verified public milestones, launches, and channel growth.<\/li>\n<\/ol>", "plain": "Divy Kakadiya ( DonGamer9107 ) — Public Wiki Updated: December 17, 2026 · Edition: Public-Safe Profile & Project Wiki Welcome to the public knowledge base for Divy Kakadiya ( DonGamer9107 ), a student developer, Roblox creator, and content producer from Rajkot, Gujarat, India . Quick Infobox Attribute Public Details Source Name Divy Kakadiya GitHub, YouTube, Hugging Face Primary Handle DonGamer9107 GitHub, YouTube, Hugging Face Roblox Handle Divykakadiya (ID 5072413110 ) Roblox Public Profile Location Rajkot, Gujarat, India GitHub Profile Focus Areas Full-Stack Web Apps, AI Tools, Roblox Luau Games, Automated Video GitHub & YouTube Public Contact dongamer9107official@gmail.com Public Dev / Channel Bio Website / Domain https://developer-don.infy.uk Public Web Domain Wiki Sections Identity & Public Profiles — Verified public accounts across GitHub, YouTube ( @DonGamer9107 & @Divy_Kakadiya_official ), Hugging Face ( DivyAi ), Roblox, live Vercel apps, and domain links. Software & AI Projects — Live web deployments ( macOS Tahoe Prototype , Prism AI Academic ), AI tools ( YouTube Clipper , Gemini Omni , Nova AI , LifeOS ), documentation experiments, and all 20 public GitHub repositories. YouTube Channels & Video Creation — @DonGamer9107 (gaming, car edits, anime edits, livestreams) and @Divy_Kakadiya_official (automated 3D stick-puppet tech & history Shorts). Roblox & Interactive Game Dev — Roblox creator profile, Luau RPG & city-sandbox engineering, web game mirrors, and interactive experiments. Public Timeline (2020–2026) — Chronological log of verified public milestones, launches, and channel growth."}, {"slug": "01-identity-and-profiles", "file": "wiki/01-identity-and-profiles.md", "title": "Identity & Public Profiles", "short": "Identity & Profiles", "section": "Profile", "tags": ["identity", "github", "youtube", "huggingface", "roblox"], "toc": [{"id": "overview", "level": "2", "text": "Overview"}, {"id": "verified-public-accounts", "level": "2", "text": "Verified Public Accounts"}, {"id": "live-public-web-apps-deployed-on-vercel", "level": "2", "text": "Live Public Web Apps (Deployed on Vercel)"}], "html": "<h1 id=\"01-identity-public-profiles\">01 — Identity &amp; Public Profiles<\/h1>\n<h2 id=\"overview\">Overview<\/h2>\n<ul>\n<li><strong>Name:<\/strong> Divy Kakadiya<\/li>\n<li><strong>Online Alias:<\/strong> <code>DonGamer9107<\/code><\/li>\n<li><strong>Location:<\/strong> Rajkot, Gujarat, India<\/li>\n<li><strong>Bio (via GitHub):<\/strong> <em>&quot;I am a school student from Rajkot [ Gujarat, India] . I like to explore tech and make new tech apps and models too.&quot;<\/em><\/li>\n<li><strong>Public Email:<\/strong> <code>dongamer9107official@gmail.com<\/code> <em>(also listed with a typo variant <code>dongamer9107offficial@gmail.com<\/code> on the <code>@DonGamer9107<\/code> YouTube bio)<\/em><\/li>\n<\/ul>\n<hr />\n<h2 id=\"verified-public-accounts\">Verified Public Accounts<\/h2>\n<div class=\"table-wrap\"><table><thead><tr><th>Platform<\/th><th>Handle / ID<\/th><th>Public URL<\/th><th>Joined<\/th><th>Highlights<\/th><\/tr><\/thead><tbody><tr><td><strong>GitHub<\/strong><\/td><td><code>DonGamer9107<\/code><\/td><td><a href=\"https://github.com/DonGamer9107\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"ext-link\">https://github.com/DonGamer9107<\/a><\/td><td>Sep 24, 2024<\/td><td>20 public repositories spanning TypeScript, Next.js, React, Python, MDX, and HTML; follows org <a href=\"https://github.com/1st-free-org\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"ext-link\">\u0000T0\u0000<\/a>.<\/td><\/tr><tr><td><strong>YouTube (Gaming &amp; Edits)<\/strong><\/td><td><code>@DonGamer9107<\/code><\/td><td><a href=\"https://www.youtube.com/@DonGamer9107\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"ext-link\">https://www.youtube.com/@DonGamer9107<\/a><\/td><td>Aug 15, 2020<\/td><td><strong>138 subscribers · 44 videos · 16,195 views<\/strong> (Dec 2026). Car edits, anime edits, and <em>VALORANT<\/em> streams.<\/td><\/tr><tr><td><strong>YouTube (Tech Shorts)<\/strong><\/td><td><code>@Divy_Kakadiya_official<\/code><\/td><td><a href=\"https://www.youtube.com/@Divy_Kakadiya_official\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"ext-link\">https://www.youtube.com/@Divy_Kakadiya_official<\/a><\/td><td>Jun 16, 2026<\/td><td><strong>7 subscribers · 9 public videos · 3,252 views<\/strong> (Dec 2026). 3D tech &amp; science-history Shorts.<\/td><\/tr><tr><td><strong>Hugging Face<\/strong><\/td><td><code>DonGamer9107<\/code><\/td><td><a href=\"https://huggingface.co/DonGamer9107\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"ext-link\">https://huggingface.co/DonGamer9107<\/a><\/td><td>Jan 24, 2026<\/td><td>Listed as Divy Kakadiya; member of organization <a href=\"https://huggingface.co/DivyAi\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"ext-link\">\u0000T0\u0000<\/a>.<\/td><\/tr><tr><td><strong>Roblox<\/strong><\/td><td><code>Divykakadiya<\/code> (<code>5072413110<\/code>)<\/td><td><a href=\"https://www.roblox.com/users/5072413110/profile\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"ext-link\">https://www.roblox.com/users/5072413110/profile<\/a><\/td><td>Sep 28, 2023<\/td><td>Active Roblox player &amp; Luau Studio creator.<\/td><\/tr><tr><td><strong>Personal Domain<\/strong><\/td><td><code>developer-don.infy.uk<\/code><\/td><td><a href=\"https://developer-don.infy.uk\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"ext-link\">https://developer-don.infy.uk<\/a><\/td><td>—<\/td><td>Hosted web domain (<code>HTTP 200<\/code>).<\/td><\/tr><\/tbody><\/table><\/div>\n<hr />\n<h2 id=\"live-public-web-apps-deployed-on-vercel\">Live Public Web Apps (Deployed on Vercel)<\/h2>\n<div class=\"table-wrap\"><table><thead><tr><th>App Name<\/th><th>Live URL<\/th><th>Source Repo<\/th><\/tr><\/thead><tbody><tr><td><strong>macOS Tahoe — Interactive Prototype<\/strong><\/td><td><a href=\"https://macos-prototype-01.vercel.app\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"ext-link\">https://macos-prototype-01.vercel.app<\/a><\/td><td><a href=\"https://github.com/DonGamer9107/macos-prototype-and-testing\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"ext-link\">\u0000T0\u0000<\/a><\/td><\/tr><tr><td><strong>Prism AI Academic<\/strong><\/td><td><a href=\"https://notes-ai-six-theta.vercel.app\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"ext-link\">https://notes-ai-six-theta.vercel.app<\/a><\/td><td><a href=\"https://github.com/DonGamer9107/notes-ai\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"ext-link\">\u0000T0\u0000<\/a><\/td><\/tr><\/tbody><\/table><\/div>", "plain": "01 — Identity & Public Profiles Overview Name: Divy Kakadiya Online Alias: DonGamer9107 Location: Rajkot, Gujarat, India Bio (via GitHub): \"I am a school student from Rajkot [ Gujarat, India] . I like to explore tech and make new tech apps and models too.\" Public Email: dongamer9107official@gmail.com (also listed with a typo variant dongamer9107offficial@gmail.com on the @DonGamer9107 YouTube bio) Verified Public Accounts Platform Handle / ID Public URL Joined Highlights GitHub DonGamer9107 https://github.com/DonGamer9107 Sep 24, 2024 20 public repositories spanning TypeScript, Next.js, React, Python, MDX, and HTML; follows org \u0000T0\u0000 . YouTube (Gaming & Edits) @DonGamer9107 https://www.youtube.com/@DonGamer9107 Aug 15, 2020 138 subscribers · 44 videos · 16,195 views (Dec 2026). Car edits, anime edits, and VALORANT streams. YouTube (Tech Shorts) @Divy_Kakadiya_official https://www.youtube.com/@Divy_Kakadiya_official Jun 16, 2026 7 subscribers · 9 public videos · 3,252 views (Dec 2026). 3D tech & science-history Shorts. Hugging Face DonGamer9107 https://huggingface.co/DonGamer9107 Jan 24, 2026 Listed as Divy Kakadiya; member of organization \u0000T0\u0000 . Roblox Divykakadiya ( 5072413110 ) https://www.roblox.com/users/5072413110/profile Sep 28, 2023 Active Roblox player & Luau Studio creator. Personal Domain developer-don.infy.uk https://developer-don.infy.uk — Hosted web domain ( HTTP 200 ). Live Public Web Apps (Deployed on Vercel) App Name Live URL Source Repo macOS Tahoe — Interactive Prototype https://macos-prototype-01.vercel.app \u0000T0\u0000 Prism AI Academic https://notes-ai-six-theta.vercel.app \u0000T0\u0000"}, {"slug": "02-software-and-ai-projects", "file": "wiki/02-software-and-ai-projects.md", "title": "Software & AI Projects", "short": "Software & AI", "section": "Creations", "tags": ["projects", "github", "ai", "nextjs", "typescript", "python"], "toc": [{"id": "featured-public-live-projects", "level": "2", "text": "Featured Public & Live Projects"}, {"id": "live-deployed-web-applications", "level": "3", "text": "Live Deployed Web Applications"}, {"id": "ai-productivity-software", "level": "3", "text": "AI & Productivity Software"}, {"id": "web-systems-experiments", "level": "3", "text": "Web & Systems Experiments"}, {"id": "complete-public-github-repository-index-dongamer9107", "level": "2", "text": "Complete Public GitHub Repository Index (DonGamer9107)"}], "html": "<h1 id=\"02-software-ai-projects\">02 — Software &amp; AI Projects<\/h1>\n<p>Divy builds web applications, AI assistants, automated media workflows, and developer tools primarily in <strong>TypeScript<\/strong>, <strong>React / Next.js<\/strong>, and <strong>Python<\/strong>.<\/p>\n<hr />\n<h2 id=\"featured-public-live-projects\">Featured Public &amp; Live Projects<\/h2>\n<h3 id=\"live-deployed-web-applications\">Live Deployed Web Applications<\/h3>\n<ul>\n<li><strong>macOS Tahoe — Interactive Prototype<\/strong> (<a href=\"https://macos-prototype-01.vercel.app\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"ext-link\">Live<\/a> · <a href=\"https://github.com/DonGamer9107/macos-prototype-and-testing\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"ext-link\">GitHub<\/a>) — Interactive browser-based macOS UI prototype written in TypeScript and deployed on Vercel.<\/li>\n<li><strong>Prism AI Academic<\/strong> (<a href=\"https://notes-ai-six-theta.vercel.app\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"ext-link\">Live<\/a> · <a href=\"https://github.com/DonGamer9107/notes-ai\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"ext-link\">GitHub<\/a>) — AI-powered academic notes and study assistant built with React, TypeScript, and Google AI Studio.<\/li>\n<\/ul>\n<h3 id=\"ai-productivity-software\">AI &amp; Productivity Software<\/h3>\n<ul>\n<li><strong>AI YouTube Video Clipper (<code>youtube-clipper<\/code>)<\/strong> (<a href=\"https://github.com/DonGamer9107/youtube-clipper\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"ext-link\">GitHub<\/a>) — Python tool that downloads YouTube videos, parses captions or runs Whisper transcription, scores 20–60s engagement hooks, and exports 9:16 FFmpeg clips with <code>.srt<\/code> subtitles and social captions.<\/li>\n<li><strong>LifeOS<\/strong> (<a href=\"https://github.com/DonGamer9107/lifeos\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"ext-link\">GitHub<\/a>) — Local-first, AI-powered personal operating system built with Next.js (App Router), TypeScript, Tailwind CSS v4, Radix UI, Zustand, and Supabase (Module 1 Authentication completed).<\/li>\n<li><strong>Gemini Omni (<code>Ai_<\/code>)<\/strong> (<a href=\"https://github.com/DonGamer9107/Ai_\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"ext-link\">GitHub<\/a>) — Multimodal AI assistant powered by React 19 and <code>@google/genai<\/code>, supporting voice, camera, display-capture, and reasoning interfaces.<\/li>\n<li><strong>Nova AI (<code>multiAi<\/code> / <code>Nova-ai-beta<\/code> / <code>multiAi1<\/code>)<\/strong> — Full-stack Express + React/Vite multi-model AI assistant experiments.<\/li>\n<li><strong>Omni AI (<code>Omni-AI-main<\/code>)<\/strong> — TypeScript multi-AI chat interface.<\/li>\n<li><strong>AI Content Creation Operating System (<code>new<\/code>)<\/strong> (<a href=\"https://github.com/DonGamer9107/new\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"ext-link\">GitHub<\/a>) — System prompt and workflow specification (<code>AI-Content-Creation-Operating-System.md<\/code>) uniting scriptwriting, fact-checking, SEO, and short-form video strategy.<\/li>\n<li><strong>PatchGuard (Local Developer Tool)<\/strong> — Local-first AI diff pre-flight reviewer scoring git diffs for test tampering, ghost/slopsquatted imports, swallowed errors, security sinks, secret leaks, and untested blast radius.<\/li>\n<li><strong>Vidya &amp; Student Hub<\/strong> — Next.js 16 + Prisma full-stack EdTech web platform concepts for structured student study materials, rich-text KaTeX notes, and collaborative learning.<\/li>\n<\/ul>\n<h3 id=\"web-systems-experiments\">Web &amp; Systems Experiments<\/h3>\n<ul>\n<li><strong><code>Divy.github.io<\/code><\/strong> (<a href=\"https://github.com/DonGamer9107/Divy.github.io\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"ext-link\">GitHub<\/a>) — Personal GitHub Pages web repository.<\/li>\n<li><strong>Vation<\/strong> (<a href=\"https://github.com/DonGamer9107/vation\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"ext-link\">GitHub<\/a>) — TypeScript AI Studio web experiment.<\/li>\n<li><strong>Starlight Docs (<code>starlight<\/code>, <code>my-starlight-docs<\/code>)<\/strong> — Astro + Starlight MDX documentation starters.<\/li>\n<li><strong>OpenCore EFI Simplifier (<code>123123123<\/code>)<\/strong> (<a href=\"https://github.com/DonGamer9107/123123123\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"ext-link\">GitHub<\/a>) — Tooling concept aimed at simplifying OpenCore EFI setup.<\/li>\n<\/ul>\n<hr />\n<h2 id=\"complete-public-github-repository-index-dongamer9107\">Complete Public GitHub Repository Index (<code>DonGamer9107<\/code>)<\/h2>\n<div class=\"table-wrap\"><table><thead><tr><th>Repository<\/th><th>Language<\/th><th>Created<\/th><th>Link<\/th><\/tr><\/thead><tbody><tr><td><code>youtube-clipper<\/code><\/td><td>Python<\/td><td>2026-11-01<\/td><td><a href=\"https://github.com/DonGamer9107/youtube-clipper\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"ext-link\">https://github.com/DonGamer9107/youtube-clipper<\/a><\/td><\/tr><tr><td><code>gta-5<\/code><\/td><td>JavaScript<\/td><td>2026-10-13<\/td><td><a href=\"https://github.com/DonGamer9107/gta-5\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"ext-link\">https://github.com/DonGamer9107/gta-5<\/a><\/td><\/tr><tr><td><code>macos-prototype-and-testing<\/code><\/td><td>TypeScript<\/td><td>2026-09-17<\/td><td><a href=\"https://github.com/DonGamer9107/macos-prototype-and-testing\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"ext-link\">https://github.com/DonGamer9107/macos-prototype-and-testing<\/a><\/td><\/tr><tr><td><code>Divy.github.io<\/code><\/td><td>HTML<\/td><td>2026-07-05<\/td><td><a href=\"https://github.com/DonGamer9107/Divy.github.io\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"ext-link\">https://github.com/DonGamer9107/Divy.github.io<\/a><\/td><\/tr><tr><td><code>new<\/code><\/td><td>—<\/td><td>2026-06-28<\/td><td><a href=\"https://github.com/DonGamer9107/new\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"ext-link\">https://github.com/DonGamer9107/new<\/a><\/td><\/tr><tr><td><code>lifeos<\/code><\/td><td>TypeScript<\/td><td>2026-06-24<\/td><td><a href=\"https://github.com/DonGamer9107/lifeos\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"ext-link\">https://github.com/DonGamer9107/lifeos<\/a><\/td><\/tr><tr><td><code>123123123<\/code><\/td><td>—<\/td><td>2026-06-20<\/td><td><a href=\"https://github.com/DonGamer9107/123123123\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"ext-link\">https://github.com/DonGamer9107/123123123<\/a><\/td><\/tr><tr><td><code>1213<\/code><\/td><td>—<\/td><td>2026-06-14<\/td><td><a href=\"https://github.com/DonGamer9107/1213\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"ext-link\">https://github.com/DonGamer9107/1213<\/a><\/td><\/tr><tr><td><code>multiAi1<\/code><\/td><td>—<\/td><td>2026-05-27<\/td><td><a href=\"https://github.com/DonGamer9107/multiAi1\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"ext-link\">https://github.com/DonGamer9107/multiAi1<\/a><\/td><\/tr><tr><td><code>123<\/code><\/td><td>—<\/td><td>2026-05-27<\/td><td><a href=\"https://github.com/DonGamer9107/123\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"ext-link\">https://github.com/DonGamer9107/123<\/a><\/td><\/tr><tr><td><code>Nova-ai-beta<\/code><\/td><td>JavaScript<\/td><td>2026-05-26<\/td><td><a href=\"https://github.com/DonGamer9107/Nova-ai-beta\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"ext-link\">https://github.com/DonGamer9107/Nova-ai-beta<\/a><\/td><\/tr><tr><td><code>multiAi<\/code><\/td><td>JavaScript<\/td><td>2026-05-26<\/td><td><a href=\"https://github.com/DonGamer9107/multiAi\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"ext-link\">https://github.com/DonGamer9107/multiAi<\/a><\/td><\/tr><tr><td><code>Ai_<\/code><\/td><td>TypeScript<\/td><td>2026-01-24<\/td><td><a href=\"https://github.com/DonGamer9107/Ai_\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"ext-link\">https://github.com/DonGamer9107/Ai_<\/a><\/td><\/tr><tr><td><code>Omni-AI-main<\/code><\/td><td>TypeScript<\/td><td>2026-01-24<\/td><td><a href=\"https://github.com/DonGamer9107/Omni-AI-main\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"ext-link\">https://github.com/DonGamer9107/Omni-AI-main<\/a><\/td><\/tr><tr><td><code>omni1<\/code> / <code>omni<\/code><\/td><td>—<\/td><td>2026-01-24<\/td><td><a href=\"https://github.com/DonGamer9107/omni\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"ext-link\">https://github.com/DonGamer9107/omni<\/a><\/td><\/tr><tr><td><code>notes-ai<\/code><\/td><td>TypeScript<\/td><td>2026-01-15<\/td><td><a href=\"https://github.com/DonGamer9107/notes-ai\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"ext-link\">https://github.com/DonGamer9107/notes-ai<\/a><\/td><\/tr><tr><td><code>vation<\/code><\/td><td>TypeScript<\/td><td>2025-11-01<\/td><td><a href=\"https://github.com/DonGamer9107/vation\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"ext-link\">https://github.com/DonGamer9107/vation<\/a><\/td><\/tr><tr><td><code>my-starlight-docs<\/code><\/td><td>MDX<\/td><td>2026-01-15<\/td><td><a href=\"https://github.com/DonGamer9107/my-starlight-docs\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"ext-link\">https://github.com/DonGamer9107/my-starlight-docs<\/a><\/td><\/tr><tr><td><code>starlight<\/code><\/td><td>MDX<\/td><td>2025-06-01<\/td><td><a href=\"https://github.com/DonGamer9107/starlight\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"ext-link\">https://github.com/DonGamer9107/starlight<\/a><\/td><\/tr><\/tbody><\/table><\/div>", "plain": "02 — Software & AI Projects Divy builds web applications, AI assistants, automated media workflows, and developer tools primarily in TypeScript , React / Next.js , and Python . Featured Public & Live Projects Live Deployed Web Applications macOS Tahoe — Interactive Prototype ( Live · GitHub ) — Interactive browser-based macOS UI prototype written in TypeScript and deployed on Vercel. Prism AI Academic ( Live · GitHub ) — AI-powered academic notes and study assistant built with React, TypeScript, and Google AI Studio. AI & Productivity Software AI YouTube Video Clipper ( youtube-clipper ) ( GitHub ) — Python tool that downloads YouTube videos, parses captions or runs Whisper transcription, scores 20–60s engagement hooks, and exports 9:16 FFmpeg clips with .srt subtitles and social captions. LifeOS ( GitHub ) — Local-first, AI-powered personal operating system built with Next.js (App Router), TypeScript, Tailwind CSS v4, Radix UI, Zustand, and Supabase (Module 1 Authentication completed). Gemini Omni ( Ai_ ) ( GitHub ) — Multimodal AI assistant powered by React 19 and @google/genai , supporting voice, camera, display-capture, and reasoning interfaces. Nova AI ( multiAi / Nova-ai-beta / multiAi1 ) — Full-stack Express + React/Vite multi-model AI assistant experiments. Omni AI ( Omni-AI-main ) — TypeScript multi-AI chat interface. AI Content Creation Operating System ( new ) ( GitHub ) — System prompt and workflow specification ( AI-Content-Creation-Operating-System.md ) uniting scriptwriting, fact-checking, SEO, and short-form video strategy. PatchGuard (Local Developer Tool) — Local-first AI diff pre-flight reviewer scoring git diffs for test tampering, ghost/slopsquatted imports, swallowed errors, security sinks, secret leaks, and untested blast radius. Vidya & Student Hub — Next.js 16 + Prisma full-stack EdTech web platform concepts for structured student study materials, rich-text KaTeX notes, and collaborative learning. Web & Systems Experiments Divy.github.io ( GitHub ) — Personal GitHub Pages web repository. Vation ( GitHub ) — TypeScript AI Studio web experiment. Starlight Docs ( starlight , my-starlight-docs ) — Astro + Starlight MDX documentation starters. OpenCore EFI Simplifier ( 123123123 ) ( GitHub ) — Tooling concept aimed at simplifying OpenCore EFI setup. Complete Public GitHub Repository Index ( DonGamer9107 ) Repository Language Created Link youtube-clipper Python 2026-11-01 https://github.com/DonGamer9107/youtube-clipper gta-5 JavaScript 2026-10-13 https://github.com/DonGamer9107/gta-5 macos-prototype-and-testing TypeScript 2026-09-17 https://github.com/DonGamer9107/macos-prototype-and-testing Divy.github.io HTML 2026-07-05 https://github.com/DonGamer9107/Divy.github.io new — 2026-06-28 https://github.com/DonGamer9107/new lifeos TypeScript 2026-06-24 https://github.com/DonGamer9107/lifeos 123123123 — 2026-06-20 https://github.com/DonGamer9107/123123123 1213 — 2026-06-14 https://github.com/DonGamer9107/1213 multiAi1 — 2026-05-27 https://github.com/DonGamer9107/multiAi1 123 — 2026-05-27 https://github.com/DonGamer9107/123 Nova-ai-beta JavaScript 2026-05-26 https://github.com/DonGamer9107/Nova-ai-beta multiAi JavaScript 2026-05-26 https://github.com/DonGamer9107/multiAi Ai_ TypeScript 2026-01-24 https://github.com/DonGamer9107/Ai_ Omni-AI-main TypeScript 2026-01-24 https://github.com/DonGamer9107/Omni-AI-main omni1 / omni — 2026-01-24 https://github.com/DonGamer9107/omni notes-ai TypeScript 2026-01-15 https://github.com/DonGamer9107/notes-ai vation TypeScript 2025-11-01 https://github.com/DonGamer9107/vation my-starlight-docs MDX 2026-01-15 https://github.com/DonGamer9107/my-starlight-docs starlight MDX 2025-06-01 https://github.com/DonGamer9107/starlight"}, {"slug": "03-youtube-and-content-studio", "file": "wiki/03-youtube-and-content-studio.md", "title": "YouTube Channels & Video Creation", "short": "YouTube & Video", "section": "Creations", "tags": ["youtube", "shorts", "threejs", "video-editing", "content"], "toc": [{"id": "channel-1-dongamer9107", "level": "2", "text": "Channel 1: @DonGamer9107"}, {"id": "channel-2-divykakadiyaofficial", "level": "2", "text": "Channel 2: @Divy_Kakadiya_official"}, {"id": "notable-public-shorts", "level": "3", "text": "Notable Public Shorts"}], "html": "<h1 id=\"03-youtube-channels-video-creation\">03 — YouTube Channels &amp; Video Creation<\/h1>\n<p>Divy publishes content across <strong>two public YouTube channels<\/strong>, blending manual editing, gaming livestreams, and programmatic 3D animation pipelines.<\/p>\n<hr />\n<h2 id=\"channel-1-dongamer9107\">Channel 1: <code>@DonGamer9107<\/code><\/h2>\n<ul>\n<li><strong>URL:<\/strong> <a href=\"https://www.youtube.com/@DonGamer9107\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"ext-link\">https://www.youtube.com/@DonGamer9107<\/a><\/li>\n<li><strong>Joined:<\/strong> August 15, 2020 (India)<\/li>\n<li><strong>Public Stats (Dec 2026):<\/strong> <strong>138 subscribers · 44 videos (13 Videos, 21 Shorts, 10 Streams) · 16,195 views<\/strong><\/li>\n<li><strong>Focus Areas:<\/strong><ul><li><strong>Automotive Phonk Edits:<\/strong> BMW (M3 Competition, M4 Competition, M5, E9X), Porsche 911, Toyota Supra MK5, Nissan 350Z &amp; GT-R, Koenigsegg Jesko, and McLaren edits.<\/li><li><strong>Anime Edits:<\/strong> <em>Demon Slayer<\/em> character showcases (Tanjiro, Zenitsu).<\/li><li><strong>Livestreams:<\/strong> <em>VALORANT<\/em> Team Deathmatch and casual gaming streams.<\/li><\/ul><\/li>\n<\/ul>\n<hr />\n<h2 id=\"channel-2-divykakadiyaofficial\">Channel 2: <code>@Divy_Kakadiya_official<\/code><\/h2>\n<ul>\n<li><strong>URL:<\/strong> <a href=\"https://www.youtube.com/@Divy_Kakadiya_official\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"ext-link\">https://www.youtube.com/@Divy_Kakadiya_official<\/a><\/li>\n<li><strong>Joined:<\/strong> June 16, 2026<\/li>\n<li><strong>Public Stats (Dec 2026):<\/strong> <strong>7 subscribers · 9 public videos · 3,252 views<\/strong><\/li>\n<li><strong>Focus:<\/strong> Automated 60-second <code>1080×1920<\/code> 3D stick-puppet diorama Shorts covering computer history, space engineering, science mysteries, and AI agents (built with Three.js, HyperFrames, Remotion, Kokoro TTS, and Parakeet captions).<\/li>\n<\/ul>\n<h3 id=\"notable-public-shorts\">Notable Public Shorts<\/h3>\n<div class=\"table-wrap\"><table><thead><tr><th>Video<\/th><th>Title / Topic<\/th><th>Published<\/th><th>Views<\/th><\/tr><\/thead><tbody><tr><td><a href=\"https://www.youtube.com/shorts/4zwQzALSRw8\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"ext-link\">\u0000T0\u0000<\/a><\/td><td>Apollo 11 4KB Rope-Memory Computer Short<\/td><td>2026-12-16<\/td><td><strong>1,312<\/strong><\/td><\/tr><tr><td><a href=\"https://www.youtube.com/shorts/0XyrS5hOh5Y\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"ext-link\">\u0000T0\u0000<\/a><\/td><td>132 AD&#x27;s Bronze Jar Beat a 400-Mile Quake<\/td><td>2026-12-13<\/td><td><strong>1,240<\/strong><\/td><\/tr><tr><td><a href=\"https://www.youtube.com/shorts/qn5ASZL5gq0\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"ext-link\">\u0000T0\u0000<\/a><\/td><td>Cosmic Ray Bit-Flip Speedrun Short<\/td><td>2026-12-14<\/td><td><strong>223<\/strong><\/td><\/tr><tr><td><a href=\"https://www.youtube.com/shorts/RQUyumxICLs\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"ext-link\">\u0000T0\u0000<\/a><\/td><td>1999 Quake III Inverse Square Root Hack<\/td><td>2026-12-13<\/td><td><strong>145<\/strong><\/td><\/tr><tr><td><a href=\"https://www.youtube.com/shorts/7ou4Ypff7jI\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"ext-link\">\u0000T0\u0000<\/a><\/td><td>Why AI Agents Fix Their Own Code While You Sleep<\/td><td>2026-12-14<\/td><td><strong>123<\/strong><\/td><\/tr><tr><td><a href=\"https://www.youtube.com/shorts/2zNKCImsP0I\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"ext-link\">\u0000T0\u0000<\/a><\/td><td>The Hidden Ocean Beneath the Sahara Desert<\/td><td>2026-12-14<\/td><td><strong>110<\/strong><\/td><\/tr><tr><td><a href=\"https://www.youtube.com/shorts/d7WO28SPbJ8\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"ext-link\">\u0000T0\u0000<\/a><\/td><td>How a 22KB 1984 Game Faked an Entire Galaxy<\/td><td>2026-12-14<\/td><td><strong>66<\/strong><\/td><\/tr><\/tbody><\/table><\/div>", "plain": "03 — YouTube Channels & Video Creation Divy publishes content across two public YouTube channels , blending manual editing, gaming livestreams, and programmatic 3D animation pipelines. Channel 1: @DonGamer9107 URL: https://www.youtube.com/@DonGamer9107 Joined: August 15, 2020 (India) Public Stats (Dec 2026): 138 subscribers · 44 videos (13 Videos, 21 Shorts, 10 Streams) · 16,195 views Focus Areas: Automotive Phonk Edits: BMW (M3 Competition, M4 Competition, M5, E9X), Porsche 911, Toyota Supra MK5, Nissan 350Z & GT-R, Koenigsegg Jesko, and McLaren edits. Anime Edits: Demon Slayer character showcases (Tanjiro, Zenitsu). Livestreams: VALORANT Team Deathmatch and casual gaming streams. Channel 2: @Divy_Kakadiya_official URL: https://www.youtube.com/@Divy_Kakadiya_official Joined: June 16, 2026 Public Stats (Dec 2026): 7 subscribers · 9 public videos · 3,252 views Focus: Automated 60-second 1080×1920 3D stick-puppet diorama Shorts covering computer history, space engineering, science mysteries, and AI agents (built with Three.js, HyperFrames, Remotion, Kokoro TTS, and Parakeet captions). Notable Public Shorts Video Title / Topic Published Views \u0000T0\u0000 Apollo 11 4KB Rope-Memory Computer Short 2026-12-16 1,312 \u0000T0\u0000 132 AD's Bronze Jar Beat a 400-Mile Quake 2026-12-13 1,240 \u0000T0\u0000 Cosmic Ray Bit-Flip Speedrun Short 2026-12-14 223 \u0000T0\u0000 1999 Quake III Inverse Square Root Hack 2026-12-13 145 \u0000T0\u0000 Why AI Agents Fix Their Own Code While You Sleep 2026-12-14 123 \u0000T0\u0000 The Hidden Ocean Beneath the Sahara Desert 2026-12-14 110 \u0000T0\u0000 How a 22KB 1984 Game Faked an Entire Galaxy 2026-12-14 66"}, {"slug": "04-roblox-and-game-dev", "file": "wiki/04-roblox-and-game-dev.md", "title": "Roblox & Interactive Game Dev", "short": "Roblox & Game Dev", "section": "Creations", "tags": ["roblox", "luau", "gamedev", "webgpu"], "toc": [{"id": "roblox-profile-development", "level": "2", "text": "Roblox Profile & Development"}, {"id": "game-projects-concepts", "level": "3", "text": "Game Projects & Concepts"}, {"id": "web-game-archives", "level": "2", "text": "Web Game Archives"}], "html": "<h1 id=\"04-roblox-interactive-game-dev\">04 — Roblox &amp; Interactive Game Dev<\/h1>\n<h2 id=\"roblox-profile-development\">Roblox Profile &amp; Development<\/h2>\n<ul>\n<li><strong>Account:<\/strong> <a href=\"https://www.roblox.com/users/5072413110/profile\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"ext-link\">\u0000T0\u0000<\/a> (User ID <code>5072413110<\/code>, joined September 28, 2023)<\/li>\n<li><strong>Engineering Focus:<\/strong> Server-authoritative Luau gameplay architecture, reproducible <code>.rbxlx<\/code> place generation pipelines, and multi-system world design.<\/li>\n<\/ul>\n<h3 id=\"game-projects-concepts\">Game Projects &amp; Concepts<\/h3>\n<ul>\n<li>*<em>Shattered Meridian <\/em>(Project: Eclipse)<em>:<\/em><em> Open-world action RPG featuring multi-region exploration (<\/em>Aurelith<em>, <\/em>Forgotten Coast<em> through <\/em>Eclipse Citadel*), fighting styles, DataStore persistence, and expanded city sandbox mechanics.<\/li>\n<li><strong>Suncoast Metro / Metro Horizon:<\/strong> Structured original-IP multiplayer open-world city sandbox built around a 46-domain / 138-requirement engineering specification (arcade driving, district resolution, vehicle garages, day/night cycles, and cooperative missions).<\/li>\n<li><strong>Neon Speed Obby:<\/strong> Checkpoint-based obstacle course with trails, speed/jump upgrades, quests, and rebirth progression.<\/li>\n<li><strong>Starfall Chronicles:<\/strong> 3-chapter story RPG with NPC dialogue, upgrades, and boss fights.<\/li>\n<\/ul>\n<h2 id=\"web-game-archives\">Web Game Archives<\/h2>\n<ul>\n<li><strong><code>gta-5<\/code> GitHub Repository<\/strong> (<a href=\"https://github.com/DonGamer9107/gta-5\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"ext-link\">https://github.com/DonGamer9107/gta-5<\/a>) — Archival mirror and engine exploration of the <code>playgta5.com<\/code> browser WebGPU port (<code>ENGINE_INVESTIGATION.md<\/code>, <code>wgpu_worker.js<\/code>, <code>verify_snapshot.py<\/code>).<\/li>\n<\/ul>", "plain": "04 — Roblox & Interactive Game Dev Roblox Profile & Development Account: \u0000T0\u0000 (User ID 5072413110 , joined September 28, 2023) Engineering Focus: Server-authoritative Luau gameplay architecture, reproducible .rbxlx place generation pipelines, and multi-system world design. Game Projects & Concepts * Shattered Meridian (Project: Eclipse) : Open-world action RPG featuring multi-region exploration ( Aurelith , Forgotten Coast through Eclipse Citadel*), fighting styles, DataStore persistence, and expanded city sandbox mechanics. Suncoast Metro / Metro Horizon: Structured original-IP multiplayer open-world city sandbox built around a 46-domain / 138-requirement engineering specification (arcade driving, district resolution, vehicle garages, day/night cycles, and cooperative missions). Neon Speed Obby: Checkpoint-based obstacle course with trails, speed/jump upgrades, quests, and rebirth progression. Starfall Chronicles: 3-chapter story RPG with NPC dialogue, upgrades, and boss fights. Web Game Archives gta-5 GitHub Repository ( https://github.com/DonGamer9107/gta-5 ) — Archival mirror and engine exploration of the playgta5.com browser WebGPU port ( ENGINE_INVESTIGATION.md , wgpu_worker.js , verify_snapshot.py )."}, {"slug": "05-timeline", "file": "wiki/05-timeline.md", "title": "Public Timeline (2020–2026)", "short": "Timeline (2020–2026)", "section": "Archive", "tags": ["timeline", "milestones"], "toc": [], "html": "<h1 id=\"05-public-timeline-20202026\">05 — Public Timeline (2020–2026)<\/h1>\n<div class=\"table-wrap\"><table><thead><tr><th>Date<\/th><th>Milestone<\/th><th>Platform / Reference<\/th><\/tr><\/thead><tbody><tr><td><strong>Aug 15, 2020<\/strong><\/td><td>Created primary YouTube channel <strong><code>@DonGamer9107<\/code><\/strong><\/td><td><a href=\"https://www.youtube.com/@DonGamer9107\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"ext-link\">YouTube<\/a><\/td><\/tr><tr><td><strong>Sep 28, 2023<\/strong><\/td><td>Joined Roblox as <strong><code>Divykakadiya<\/code><\/strong> (<code>5072413110<\/code>)<\/td><td><a href=\"https://www.roblox.com/users/5072413110/profile\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"ext-link\">Roblox<\/a><\/td><\/tr><tr><td><strong>Sep 24, 2024<\/strong><\/td><td>Joined GitHub as <strong><code>DonGamer9107<\/code><\/strong><\/td><td><a href=\"https://github.com/DonGamer9107\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"ext-link\">GitHub<\/a><\/td><\/tr><tr><td><strong>Jun – Nov 2025<\/strong><\/td><td>Published initial Astro <code>starlight<\/code> and AI Studio <code>vation<\/code> repositories<\/td><td>GitHub<\/td><\/tr><tr><td><strong>Jan 2026<\/strong><\/td><td>Deployed <strong>Prism AI Academic<\/strong> on Vercel; created Hugging Face <strong><code>DonGamer9107<\/code><\/strong> &amp; org <strong><code>DivyAi<\/code><\/strong>; built <strong>Gemini Omni<\/strong> (<code>Ai_<\/code>)<\/td><td><a href=\"https://notes-ai-six-theta.vercel.app\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"ext-link\">Prism AI<\/a> · <a href=\"https://huggingface.co/DonGamer9107\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"ext-link\">Hugging Face<\/a><\/td><\/tr><tr><td><strong>Feb – Mar 2026<\/strong><\/td><td>Published automotive Phonk &amp; <em>Demon Slayer<\/em> edits on <code>@DonGamer9107<\/code><\/td><td>YouTube<\/td><\/tr><tr><td><strong>May – Jun 2026<\/strong><\/td><td>Shipped <strong>Nova AI<\/strong> (<code>multiAi<\/code>), <strong>LifeOS<\/strong>, and launched second YouTube channel <strong><code>@Divy_Kakadiya_official<\/code><\/strong> (<code>Jun 16<\/code>)<\/td><td>GitHub · <a href=\"https://www.youtube.com/@Divy_Kakadiya_official\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"ext-link\">YouTube<\/a><\/td><\/tr><tr><td><strong>Jul – Sep 2026<\/strong><\/td><td>Created <code>Divy.github.io<\/code>; deployed <strong>macOS Tahoe — Interactive Prototype<\/strong> (<code>Sep 17<\/code>) on Vercel<\/td><td><a href=\"https://macos-prototype-01.vercel.app\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"ext-link\">macOS Prototype<\/a><\/td><\/tr><tr><td><strong>Nov 2026<\/strong><\/td><td>Released Python <strong><code>youtube-clipper<\/code><\/strong> for automated 9:16 short-form clipping<\/td><td><a href=\"https://github.com/DonGamer9107/youtube-clipper\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"ext-link\">GitHub<\/a><\/td><\/tr><tr><td><strong>Dec 2026<\/strong><\/td><td>Launched automated 3D Stick-Puppet Tech &amp; History Shorts (<code>4zwQzALSRw8<\/code> 1.3K+ views, <code>0XyrS5hOh5Y<\/code> 1.2K+ views) and built <strong>PatchGuard<\/strong> AI diff reviewer<\/td><td><code>@Divy_Kakadiya_official<\/code><\/td><\/tr><\/tbody><\/table><\/div>", "plain": "05 — Public Timeline (2020–2026) Date Milestone Platform / Reference Aug 15, 2020 Created primary YouTube channel @DonGamer9107 YouTube Sep 28, 2023 Joined Roblox as Divykakadiya ( 5072413110 ) Roblox Sep 24, 2024 Joined GitHub as DonGamer9107 GitHub Jun – Nov 2025 Published initial Astro starlight and AI Studio vation repositories GitHub Jan 2026 Deployed Prism AI Academic on Vercel; created Hugging Face DonGamer9107 & org DivyAi ; built Gemini Omni ( Ai_ ) Prism AI · Hugging Face Feb – Mar 2026 Published automotive Phonk & Demon Slayer edits on @DonGamer9107 YouTube May – Jun 2026 Shipped Nova AI ( multiAi ), LifeOS , and launched second YouTube channel @Divy_Kakadiya_official ( Jun 16 ) GitHub · YouTube Jul – Sep 2026 Created Divy.github.io ; deployed macOS Tahoe — Interactive Prototype ( Sep 17 ) on Vercel macOS Prototype Nov 2026 Released Python youtube-clipper for automated 9:16 short-form clipping GitHub Dec 2026 Launched automated 3D Stick-Puppet Tech & History Shorts ( 4zwQzALSRw8 1.3K+ views, 0XyrS5hOh5Y 1.2K+ views) and built PatchGuard AI diff reviewer @Divy_Kakadiya_official"}];
+const pageBySlug = Object.fromEntries(WIKI_PAGES.map(p => [p.slug, p]));
+let currentSlug = 'home';
+
+function escapeHtml(str) {
+  return str.replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+}
+
+function renderSidebar() {
+  const sections = [...new Set(WIKI_PAGES.map(p => p.section))];
+  const container = document.getElementById('sidebarNav');
+  container.innerHTML = sections.map(sec => {
+    const items = WIKI_PAGES.filter(p => p.section === sec);
+    return `
+      <div style="margin-bottom:14px;">
+        <div class="nav-group-label">${sec}</div>
+        <div class="nav-list">
+          ${items.map(p => `
+            <a class="nav-item ${p.slug === currentSlug ? 'active' : ''}" href="#${p.slug}" data-page="${p.slug}">
+              <span>${p.short}</span>
+            </a>
+          `).join('')}
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function renderPage(slug) {
+  if (!pageBySlug[slug]) slug = 'home';
+  currentSlug = slug;
+  const page = pageBySlug[slug];
+  const idx = WIKI_PAGES.findIndex(p => p.slug === slug);
+
+  document.getElementById('breadcrumbs').innerHTML = `
+    <span>wiki</span> / <span>${page.section.toLowerCase()}</span> / <strong>${page.file}</strong>
+    <span class="pill">Public Wiki</span>
+  `;
+
+  document.getElementById('heroContainer').innerHTML = slug === 'home' ? `
+    <div class="hero-banner">
+      <div>
+        <div class="hero-kicker">Personal Encyclopedia · Rajkot, Gujarat, India</div>
+        <h2 class="hero-title">Divy Kakadiya (DonGamer9107)</h2>
+        <p class="hero-sub">Student Developer · Full-Stack &amp; AI Builder · Roblox Creator · Video Producer</p>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-box"><div class="stat-val">20</div><div class="stat-lbl">GitHub Repos</div></div>
+        <div class="stat-box"><div class="stat-val">53</div><div class="stat-lbl">YouTube Videos</div></div>
+        <div class="stat-box"><div class="stat-val">19,447</div><div class="stat-lbl">Channel Views</div></div>
+        <div class="stat-box"><div class="stat-val">16+</div><div class="stat-lbl">Shorts Episodes</div></div>
+      </div>
+    </div>
+  ` : '';
+
+  document.getElementById('tagContainer').innerHTML = page.tags.length
+    ? `<div class="tag-row">${page.tags.map(t => `<span class="tag-chip">#${t}</span>`).join('')}</div>`
+    : '';
+
+  const articleEl = document.getElementById('articleContainer');
+  articleEl.classList.toggle('is-home', slug === 'home');
+  articleEl.innerHTML = page.html;
+
+  document.getElementById('tocContainer').innerHTML = page.toc.length
+    ? page.toc.map(h => `<a class="toc-link l${h.level}" href="#${h.id}" data-anchor="${h.id}">${escapeHtml(h.text)}</a>`).join('')
+    : '<span style="font-size:12px;color:var(--text-dim);">No subsections</span>';
+
+  const prev = idx > 0 ? WIKI_PAGES[idx - 1] : null;
+  const next = idx < WIKI_PAGES.length - 1 ? WIKI_PAGES[idx + 1] : null;
+  document.getElementById('pagerContainer').innerHTML = `
+    ${prev ? `<button class="pager-btn" data-page="${prev.slug}"><div class="pager-dir">← Previous</div><div class="pager-name">${prev.short}</div></button>` : '<div></div>'}
+    ${next ? `<button class="pager-btn next" data-page="${next.slug}"><div class="pager-dir">Next →</div><div class="pager-name">${next.short}</div></button>` : '<div></div>'}
+  `;
+
+  renderSidebar();
+  window.scrollTo({ top: 0, behavior: 'instant' });
+  document.getElementById('sidebar').classList.remove('open');
+}
+
+function openSearch() {
+  document.getElementById('searchModal').classList.add('open');
+  const inp = document.getElementById('searchInput');
+  inp.value = '';
+  renderSearchResults('');
+  setTimeout(() => inp.focus(), 20);
+}
+
+function closeSearch() {
+  document.getElementById('searchModal').classList.remove('open');
+}
+
+function renderSearchResults(query) {
+  const q = query.trim().toLowerCase();
+  const box = document.getElementById('searchResults');
+  if (!q) {
+    box.innerHTML = WIKI_PAGES.map(p => `
+      <a class="result-item" href="#${p.slug}" data-page="${p.slug}">
+        <div class="result-title">${p.title}</div>
+        <div class="result-snippet">${p.plain.slice(0, 140)}...</div>
+      </a>
+    `).join('');
+    return;
+  }
+
+  const matches = [];
+  for (const p of WIKI_PAGES) {
+    const lowerPlain = p.plain.toLowerCase();
+    const pos = lowerPlain.indexOf(q);
+    const titleHit = p.title.toLowerCase().includes(q);
+    if (pos !== -1 || titleHit) {
+      const headingHits = p.toc.filter(h => h.text.toLowerCase().includes(q)).length;
+      const tagHit = p.tags.some(t => t.toLowerCase().includes(q)) ? 1 : 0;
+      let count = 0;
+      let idx = 0;
+      while ((idx = lowerPlain.indexOf(q, idx)) !== -1 && count < 25) {
+        count++;
+        idx += q.length;
+      }
+      const score = (titleHit ? 100 : 0) + (headingHits * 40) + (tagHit * 30) + (count * 4) + (p.slug === 'home' ? 0 : 5);
+      const start = Math.max(0, (pos >= 0 ? pos : 0) - 55);
+      const rawSnip = p.plain.slice(start, start + 160);
+      const re = new RegExp('(' + q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'gi');
+      const snip = escapeHtml(rawSnip).replace(re, '<mark>$1</mark>');
+      matches.push({ p, snip, score });
+    }
+  }
+  matches.sort((a, b) => b.score - a.score);
+
+  box.innerHTML = matches.length
+    ? matches.map(m => `
+        <a class="result-item" href="#${m.p.slug}" data-page="${m.p.slug}">
+          <div class="result-title">${m.p.title}</div>
+          <div class="result-snippet">${m.snip}...</div>
+        </a>
+      `).join('')
+    : '<div style="padding:18px;text-align:center;color:var(--text-muted);">No matching wiki entries found.</div>';
+}
+
+document.addEventListener('click', e => {
+  const pageTarget = e.target.closest('[data-page]');
+  if (pageTarget) {
+    e.preventDefault();
+    const slug = pageTarget.getAttribute('data-page');
+    history.replaceState(null, '', '#' + slug);
+    closeSearch();
+    renderPage(slug);
+    return;
+  }
+  const anchorTarget = e.target.closest('[data-anchor]');
+  if (anchorTarget) {
+    e.preventDefault();
+    const el = document.getElementById(anchorTarget.getAttribute('data-anchor'));
+    if (el) el.scrollIntoView({ behavior: 'smooth' });
+  }
+});
+
+document.getElementById('openSearchBtn').addEventListener('click', openSearch);
+document.getElementById('mobileSearchBtn').addEventListener('click', openSearch);
+document.getElementById('closeSearchBtn').addEventListener('click', closeSearch);
+document.getElementById('searchModal').addEventListener('click', e => {
+  if (e.target.id === 'searchModal') closeSearch();
+});
+document.getElementById('searchInput').addEventListener('input', e => renderSearchResults(e.target.value));
+document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+  document.getElementById('sidebar').classList.toggle('open');
+});
+
+document.getElementById('themeToggleBtn').addEventListener('click', () => {
+  const htmlEl = document.documentElement;
+  const next = htmlEl.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+  htmlEl.setAttribute('data-theme', next);
+  document.getElementById('themeToggleBtn').textContent =
+    next === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode';
+});
+
+document.addEventListener('keydown', e => {
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+    e.preventDefault();
+    openSearch();
+  } else if (e.key === '/' && document.activeElement.tagName !== 'INPUT') {
+    e.preventDefault();
+    openSearch();
+  } else if (e.key === 'Escape') {
+    closeSearch();
+  }
+});
+
+window.addEventListener('hashchange', () => {
+  const h = location.hash.replace('#', '');
+  if (pageBySlug[h]) renderPage(h);
+});
+
+const initial = location.hash.replace('#', '');
+renderPage(pageBySlug[initial] ? initial : 'home');
+</script>
+</body>
+</html>
